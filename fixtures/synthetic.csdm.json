@@ -1,0 +1,15 @@
+{
+  "game": "CS2",
+  "mapName": "de_mirage",
+  "checksum": "a342f2de",
+  "rounds": [
+    {"number": 1, "startTick": 5, "endTick": 100}
+  ],
+  "playersEconomies": [
+    {"roundNumber": 1, "playerSteamId": "10000000000000001", "playerSide": 2},
+    {"roundNumber": 1, "playerSteamId": "10000000000000002", "playerSide": 3}
+  ],
+  "bombsPlanted": [
+    {"roundNumber": 1, "planterSteamId": "10000000000000001", "site": "B", "tick": 83}
+  ]
+}

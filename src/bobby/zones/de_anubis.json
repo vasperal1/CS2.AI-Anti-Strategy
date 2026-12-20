@@ -1,0 +1,11 @@
+{
+  "map": "de_anubis",
+  "zone_version": "anubis-v1",
+  "audit_note": "Starter only: no reviewed callout mappings. Lookups return unknown.",
+  "t_approach": {
+
+  },
+  "ct_settled": {
+
+  }
+}

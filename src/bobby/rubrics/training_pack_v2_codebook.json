@@ -1,0 +1,243 @@
+{
+  "format": "cs2ai-studio-training-v2",
+  "evidence_version": 2,
+  "codebook": {
+    "default": {
+      "label": "Default",
+      "category": "t",
+      "definition": "Spread players to gather information, hold important lanes, and preserve options before choosing a site."
+    },
+    "a_rush": {
+      "label": "A Rush",
+      "category": "t",
+      "definition": "Move quickly as a group to overwhelm A before the defenders can set up or rotate."
+    },
+    "b_rush": {
+      "label": "B Rush",
+      "category": "t",
+      "definition": "Move quickly as a group to overwhelm B before the defenders can set up or rotate."
+    },
+    "a_split": {
+      "label": "A Split",
+      "category": "t",
+      "definition": "Enter A from two or more distinct approaches as part of the same coordinated site hit."
+    },
+    "b_split": {
+      "label": "B Split",
+      "category": "t",
+      "definition": "Enter B from two or more distinct approaches as part of the same coordinated site hit."
+    },
+    "five_up_mid": {
+      "label": "5 Up Mid",
+      "category": "t",
+      "definition": "Send all five Ts through Mid together to take that space or continue to a site."
+    },
+    "heavy_mid": {
+      "label": "Heavy Mid",
+      "category": "t",
+      "definition": "Send a majority of the T team to take or pressure Mid without committing all five."
+    },
+    "lurk": {
+      "label": "Lurker",
+      "category": "t",
+      "definition": "A player deliberately stays away from the main group to catch rotations, hold a flank, or time a separate attack."
+    },
+    "fake": {
+      "label": "Fake",
+      "category": "t",
+      "definition": "Show convincing pressure at one site to draw defenders away from the actual hit at another site."
+    },
+    "contact": {
+      "label": "Contact",
+      "category": "t",
+      "definition": "Advance quietly before committing together on first contact instead of announcing the hit with early utility."
+    },
+    "execute": {
+      "label": "Execute",
+      "category": "t",
+      "definition": "Coordinated utility (smokes, flashes, mollies) paired with a timed group entry onto a bombsite."
+    },
+    "support_util": {
+      "label": "Support Util",
+      "category": "t",
+      "definition": "Player dedicated to throwing smokes, flashes, or mollies from behind the pack to set up teammates."
+    },
+    "map_control": {
+      "label": "Map Control",
+      "category": "t",
+      "definition": "Committing 2–4 players and utility to claim a key area (Mid, Ramp, Banana) before deciding the final site."
+    },
+    "extremity_hold": {
+      "label": "Extremity Hold",
+      "category": "t",
+      "definition": "Passive early positioning on map edges to catch and punish CT info pushes before grouping up."
+    },
+    "re_hit": {
+      "label": "Re-hit",
+      "category": "t",
+      "definition": "Showing pressure or fighting at one site, pulling back, and hitting that same site again after CTs over-rotate."
+    },
+    "upgrade_hero_buy": {
+      "label": "Upgrade / Hero Buy",
+      "category": "t",
+      "definition": "Pistol or force-round setup built around 1–2 upgraded weapons supported by armor/utility teammates."
+    },
+    "standard": {
+      "label": "Standard",
+      "category": "ct",
+      "definition": "Start with balanced coverage of both bombsites and the main approach lanes rather than concentrating defenders on one site."
+    },
+    "anchor": {
+      "label": "Anchor",
+      "category": "ct",
+      "definition": "Solo CT defender holding a bombsite who does not rotate immediately off early contact.",
+      "kind": "role"
+    },
+    "stack_a": {
+      "label": "Stack A",
+      "category": "ct",
+      "definition": "Assign an unusually large share of defenders to A while retaining some coverage elsewhere."
+    },
+    "stack_b": {
+      "label": "Stack B",
+      "category": "ct",
+      "definition": "Assign an unusually large share of defenders to B while retaining some coverage elsewhere."
+    },
+    "mid_aggression": {
+      "label": "Mid Aggression",
+      "category": "ct",
+      "definition": "Take forward fights or push into Mid rather than holding Mid from a conventional defensive position."
+    },
+    "info_push": {
+      "label": "Info Push",
+      "category": "ct",
+      "definition": "Advance from a defensive position to confirm enemy presence or absence and help teammates make a rotation decision."
+    },
+    "retake": {
+      "label": "Retake",
+      "category": "ct",
+      "definition": "Regroup after losing a bombsite and attack it together to clear the Ts and recover the bomb."
+    },
+    "gamble_stack": {
+      "label": "Gamble Stack",
+      "category": "ct",
+      "definition": "Leaving one bombsite completely empty (0 defenders) to place 4–5 CTs on the other site."
+    },
+    "contest_mid": {
+      "label": "Contest Mid",
+      "category": "ct",
+      "definition": "Committing 2–3 CTs with counter-utility to actively fight for Mid control early."
+    },
+    "counter_util_delay": {
+      "label": "Counter-Util / Delay",
+      "category": "ct",
+      "definition": "Defensive smokes, mollies, or HEs thrown specifically to stall a T hit or deny map control."
+    },
+    "play_retake": {
+      "label": "Play Retake",
+      "category": "ct",
+      "definition": "Intentionally conceding site control to keep numbers alive for a coordinated retake."
+    },
+    "fast_rotate": {
+      "label": "Fast Rotate",
+      "category": "ct",
+      "definition": "Rotating defenders early off first contact or utility before the bomb is spotted."
+    },
+    "flank_late_push": {
+      "label": "Flank / Late Push",
+      "category": "ct",
+      "definition": "CT pushing through a quiet lane mid-round to clear behind the T pack or gather back-line info."
+    },
+    "on_site_hold": {
+      "label": "On-Site Hold",
+      "category": "post_plant",
+      "definition": "Majority of living Ts defending directly inside the bombsite."
+    },
+    "off_site_crossfire": {
+      "label": "Off-Site / Crossfire",
+      "category": "post_plant",
+      "definition": "Ts playing outside site angles or crossfires to trade off bomb tap/defuse."
+    },
+    "aggressive_post_plant": {
+      "label": "Aggressive Post-Plant",
+      "category": "post_plant",
+      "definition": "Ts pushing forward for space or kills instead of playing time."
+    },
+    "not_lurk": {
+      "label": "Not a Lurk",
+      "category": "exclusion",
+      "definition": "The isolated player selected on this beat was not holding a deliberate lurk role; this exclusion does not apply to the whole execute pack."
+    },
+    "not_rush": {
+      "label": "Not a Rush",
+      "category": "exclusion",
+      "definition": "The attack built up or waited rather than making a fast group commitment to a site."
+    },
+    "not_fake": {
+      "label": "Not a Fake",
+      "category": "exclusion",
+      "definition": "The apparent decoy pressure was not an intentional attempt to pull defenders off the actual target."
+    },
+    "not_default": {
+      "label": "Not a Default",
+      "category": "exclusion",
+      "definition": "The opening was already a committed or coordinated play rather than a spread information setup."
+    },
+    "not_split": {
+      "label": "Not a Split",
+      "category": "exclusion",
+      "definition": "The players from separate lanes did not actually converge as part of one coordinated site hit."
+    },
+    "staging_for_split": {
+      "label": "Staging for Split",
+      "category": "exclusion",
+      "definition": "Temporarily isolated player is holding/staging to join a split execute, not lurking."
+    },
+    "dry_no_util": {
+      "label": "Dry / No Util",
+      "category": "exclusion",
+      "definition": "Play executed without supporting smokes, flashes, or mollies."
+    },
+    "not_gamble": {
+      "label": "Not a Gamble",
+      "category": "exclusion",
+      "definition": "Normal reaction rotate based on info, not a pre-round gamble stack."
+    },
+    "mop_up_no_setup": {
+      "label": "Mop-Up / No Setup",
+      "category": "exclusion",
+      "definition": "Skip a structured post-plant label when one side has at most one survivor against four or more opponents at the plant."
+    }
+  },
+  "beat_rules": {
+    "beats": [
+      "opening",
+      "mid_round",
+      "commit_execute",
+      "post_plant",
+      "retake"
+    ],
+    "allow_null": true,
+    "side_categories": {
+      "T": [
+        "t"
+      ],
+      "CT": [
+        "ct"
+      ],
+      "BOTH": [
+        "t",
+        "ct"
+      ]
+    },
+    "post_plant_category_allowed_on": [
+      "post_plant",
+      "retake"
+    ],
+    "labels": "Up to 24 unique keys from the allowed categories.",
+    "exclusions": "Unique exclusion keys go in exclusions, separate from labels.",
+    "anchor": "Label the individual CT player. Never use as the overall round tactic.",
+    "not_lurk": "Select exactly one isolated player in players for this beat.",
+    "mop_up_no_setup": "At plant, if either side has at most one survivor against four or more, skip structured post-plant labels."
+  }
+}

@@ -1,0 +1,20 @@
+digraph "CS2.AI" {
+ graph [label="CS2.AI  /  SPLIT, RECONCILE, REVIEW", labelloc=t, fontsize=20, fontname="Helvetica", rankdir=LR, bgcolor="#f5f7fb", pad=.36, nodesep=.38, ranksep=.72];
+ node [shape=box, style="rounded,filled", color="#557096", fillcolor="#ffffff", fontname="Helvetica", fontsize=12, margin=".16,.10"];
+ edge [color="#557096", fontname="Helvetica", fontsize=10, arrowsize=.65];
+ l0 [label="0 · Provenance\nDemo, builds, parser runs, geometry"];
+ l1 [label="1 · Identity\nMatches, rounds, players, teams"];
+ l2 [label="2 · Recorded events\nSource assertions and reconciled facts"];
+ l3 [label="3 · Scouting\nFindings, statistics, replay evidence"];
+ l4 [label="4 · Telemetry\nMovement, inputs, spatial streams"];
+ l5 [label="5 · Review and evaluation\nAnnotations, released examples, metrics"];
+ l0 -> l1;
+ l0 -> l4 [label="separate streams"];
+ l1 -> l2;
+ l1 -> l4 [style=dashed, label="ID mapping"];
+ l2 -> l3;
+ l4 -> l3 [label="when needed"];
+ l3 -> l5;
+ l4 -> l5 [style=dashed, label="source slices"];
+ l5 -> l3 [style=dashed, constraint=false, label="new detector version, not overwritten facts"];
+}

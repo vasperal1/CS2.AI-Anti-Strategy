@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CS2.AI • Scout Workbench</title>
+  <link rel="icon" href="assets/brand/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="assets/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="assets/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script src="library.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="sample.js" defer></script>
+  <script src="setpos-radar.js" defer></script>
+  <script src="radar-diagnostics.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="viewer.js" defer></script>
+  <script src="prep-brief.js" defer></script>
+  <script src="first-kill.js" defer></script>
+  <script src="opening-conversion.js" defer></script>
+  <script src="scout-brief.js" defer></script>
+  <script src="flash-impact.js" defer></script>
+  <script src="opening-loadout.js" defer></script>
+  <script src="paired-evidence.js" defer></script>
+  <script src="trade-replay.js" defer></script>
+  <script src="trade-story.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" id="bobby-icon-sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="bobby-icon-nav-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M3 11L12 3.5L21 11"/><path d="M5.5 9V20.5H10V14.5H14V20.5H18.5V9"/></symbol>
+  <symbol id="bobby-icon-nav-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4.2 16.8a2.3 2.3 0 1 0 3.2 3.2l4.7-4.7a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.8-.7-.7-2.8 2.9-2.3z"/><circle cx="5.8" cy="18.2" r="0.9"/></symbol>
+  <symbol id="bobby-icon-nav-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><circle cx="12" cy="12" r="3.5"/><path d="M10.3 3h3.4l.6 2.3a6.8 6.8 0 0 1 1.7.7l2-1.2 2.4 2.4-1.2 2a6.8 6.8 0 0 1 .7 1.7l2.1.6v3.4l-2.1.6a6.8 6.8 0 0 1-.7 1.7l1.2 2-2.4 2.4-2-1.2a6.8 6.8 0 0 1-1.7.7l-.6 2.1h-3.4l-.6-2.1a6.8 6.8 0 0 1-1.7-.7l-2 1.2-2.4-2.4 1.2-2a6.8 6.8 0 0 1-.7-1.7L2 13.7v-3.4l2.1-.6a6.8 6.8 0 0 1 .7-1.7l-1.2-2L6 3.6l2 1.2a6.8 6.8 0 0 1 1.7-.7L10.3 3z"/></symbol>
+  <symbol id="bobby-icon-toggle-hud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M9.5 4v16M3 9.5h6.5M3 14.5h6.5M12.5 8.5h5.5M12.5 12h4"/></symbol>
+  <symbol id="bobby-icon-toggle-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><polygon points="12 3 3 8 12 13 21 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></symbol>
+  <symbol id="bobby-icon-armor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M8 3.5h2a2 2 0 0 0 4 0h2l2.5 2.5v3.5l2 2V20.5H3.5V11.5l2-2V6L8 3.5z"/><path d="M7.5 11.5h9v3.5h-9zM8.5 17.5h7"/></symbol>
+  <symbol id="bobby-icon-armor-helmet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M7.5 8.5V7a4.5 4.5 0 0 1 9 0v1.5h-9z"/><path d="M7 11l-2.5 2.5V21h15v-7.5L17 11H7z"/><path d="M8 14.5h8v3H8z"/></symbol>
+  <symbol id="bobby-icon-defuse-kit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5L12 9l3.5-5.5"/><path d="M9.5 9.5L6.5 20.5M14.5 9.5l3 11"/><circle cx="12" cy="10.5" r="2"/><path d="M8 15.5h8"/></symbol>
+  <symbol id="bobby-icon-c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9 5V3h6v2"/><rect x="4" y="5" width="16" height="16"/><rect x="7" y="8" width="10" height="4"/><path d="M7 15h3M10.5 15h3M14 15h3M7 18h3M10.5 18h3M14 18h3"/></symbol>
+  <symbol id="bobby-icon-smoke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9.5 3h5v2.5h-5z"/><path d="M14.5 4h2.5l1 3.5"/><rect x="7.5" y="5.5" width="9" height="15.5" rx="1.5"/><path d="M7.5 10.5h9M7.5 15.5h9"/></symbol>
+  <symbol id="bobby-icon-flashbang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9.5 3h5v2.5h-5z"/><path d="M14.5 4h2.5l1 3.5"/><rect x="7" y="6" width="10" height="14.5" rx="2"/><path d="M13 9l-3 4.5h2.5l-1.5 4 3.5-5H12l1-3.5z"/></symbol>
+  <symbol id="bobby-icon-hegrenade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9.5 3h5v2.5h-5z"/><path d="M14.5 4h3l1 4"/><ellipse cx="12" cy="13.5" rx="6" ry="7.5"/><path d="M6.5 11.5h11M6.5 15.5h11M12 6v15"/></symbol>
+  <symbol id="bobby-icon-molotov" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"><path d="M12 2.5c1.5 1.5 2 3 1.5 4.2-.4.9-1.1 1.3-1.5 1.3s-1.2-.4-1.5-1.3C10 5.5 10.7 4 12 2.5z"/><path d="M10 9.5h4v2.5l2.5 3V21h-9v-6l2.5-3V9.5z"/><path d="M7.5 16.5h9"/></symbol>
+  <symbol id="bobby-icon-incendiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"><path d="M9.5 3h5v2.5h-5z"/><rect x="8" y="5.5" width="8" height="15.5" rx="1"/><path d="M12 9.5c1.5 1.8 2 3.2 2 4.3a2 2 0 0 1-4 0c0-1.1.5-2.5 2-4.3z"/></symbol>
+  <symbol id="bobby-icon-decoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="miter"><path d="M10 3h4v2.5h-4z"/><rect x="8.5" y="5.5" width="7" height="15" rx="1.5"/><path d="M5.5 9.5a5 5 0 0 0 0 7M3 7.5a8 8 0 0 0 0 11M18.5 9.5a5 5 0 0 1 0 7M21 7.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="bobby-icon-blind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M12 2.5l2 5.5 5.5-2-2 5.5 5.5 2-5.5 2 2 5.5-5.5-2-2 5.5-2-5.5-5.5 2 2-5.5-5.5-2 5.5-2-2-5.5 5.5 2 2-5.5z"/></symbol>
+  <symbol id="bobby-icon-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="bobby-icon-spotted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="bobby-icon-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><path d="M5 17.5h14.5v-2.2l-3.8-1.5-2.2-4.3h-4.5v4.5l-4 1.2v2.3z"/><path d="M4 20h16.5"/></symbol>
+  <symbol id="bobby-icon-crouch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"><polyline points="4.5 8.5 12 16 19.5 8.5"/><polyline points="4.5 13 12 20.5 19.5 13"/></symbol>
+  <symbol id="bobby-icon-glock" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M8 3h19v3.6H16.5l-.8 2.4H13l-1.5 5.5H7.8l1.8-7.5L8 6.5V3z"/><path d="M12.2 6.6h4.3"/></symbol>
+  <symbol id="bobby-icon-usp" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M4.5 3.5h1.5V2.8l1.2.7h11.3v3.5H12l-.6 2H9.2l-1.3 5.5H4.8l1.5-7.2L4.5 6.8V3.5z"/><rect x="18.5" y="4" width="13.5" height="2.4"/></symbol>
+  <symbol id="bobby-icon-p2000" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9.5 3.2h15.5l1 1v2.6H17l-.6 2.2H14l-1 5.5H9.5l1.2-7.5-1.2-.5V3.2z"/><path d="M13.5 6.8h3.5"/></symbol>
+  <symbol id="bobby-icon-p250" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9 3.5h15v3.5h-7.5l-.5 2H13.5l-1.2 4.8H9.2l1.2-6.5L8.2 6.5l.8-.8V3.5z"/></symbol>
+  <symbol id="bobby-icon-fiveseven" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M7 3h21.5v3.4H17.5l-.7 2.4H14l-1.2 5.7H9.2l1.5-7.7L7 6.4V3z"/><path d="M13.2 6.4h4.3"/></symbol>
+  <symbol id="bobby-icon-deagle" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M5.5 2.5h21.5l3 2.5v2.2H18l-.8 2.4H14l-1.8 5H8l1.8-7.4-4.3-.7v-4z"/><path d="M21 2.5v4.7"/></symbol>
+  <symbol id="bobby-icon-cz75" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M6 3h19v3.6h-2.5l1.2 5.8h-2.4l-1.2-5.8H15l-.6 2.2H12l-1.2 5.7H7.5l1.4-7.5L6 6.6V3z"/></symbol>
+  <symbol id="bobby-icon-tec9" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M5 4h18v1h8.5v2.2H23v1.2h-4.5l2.2 6.2h-2.5l-2.2-6.2h-4.2l-1.2 5.8H7.5l1.4-5.8H5V4z"/></symbol>
+  <symbol id="bobby-icon-dualies" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M3 2h15.5v3H11l-.5 1.8H8.8l-.8 3.7H5.5l1-4.8L3 5.2V2z"/><path d="M16 5.5h15.5v3H24l-.5 1.8h-1.7l-.8 3.7h-2.5l1-4.8-3.5-.5V5.5z"/></symbol>
+  <symbol id="bobby-icon-mac10" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M5.5 5h3.5V3.5h14.5v1.6h5.5v1.8h-5.5v1.6h-6.5l-.8 6h-3l.8-6H9V7H5.5V5z"/></symbol>
+  <symbol id="bobby-icon-mp9" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2.5 4.8h8V3.5h14v1.5h5v1.8h-5v1.7h-3.5l1.2 4h-2.2l-1.2-4H15l-.8 5.8h-2.5l.8-5.8h-2v2H2.5V4.8z"/><path d="M4.5 6.5h4.5"/></symbol>
+  <symbol id="bobby-icon-mp7" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M4 4.8h6.5V3.5h14.5v1.5h5.5v1.8H25v1.7h-2.2v4h-2.2v-4h-5.5l-.8 6h-2.6l.8-6H4V4.8z"/></symbol>
+  <symbol id="bobby-icon-ump45" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2 4.5h8.5V3.5h14.5v1.5h6v1.8h-6v1.8h-4.5v5.8h-2.6V8.6H13l-1 4.4H9.4l1-4.4H2V4.5z"/><path d="M4.2 6.5h4.5"/></symbol>
+  <symbol id="bobby-icon-p90" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M3.5 4h22l2.5 1.8h4.5v1.8H28l-1.5 3.6h-4.2l-.6-2.2h-5.2l-.8 2.2h-4.5l-.5-2.2H6l-2.5 2.5V4z"/><rect x="7.5" y="6.8" width="3.5" height="2"/><rect x="13.5" y="6.8" width="3.5" height="2"/></symbol>
+  <symbol id="bobby-icon-ak47" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 6.5L9.5 4.8V3.6h10.5l1.8 1.2h9.2V3.2h1.2v1.6h2.3v1.4H22v1.6h-2.2c.3 2.2 1.2 4.2 2.4 5.8l-2.4.8c-1.3-1.8-2.2-4-2.5-6.6H13l-1.2 4.5H9.4l1.1-4.5H9.5l-8 2.2V6.5z"/></symbol>
+  <symbol id="bobby-icon-m4a4" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 4.2h4v.9h4.5V3.6h10v1.5h7.5V3.2l1.8 1.9h4.7v1.3H20v1.8h-2l.6 5.2H16l-.6-5.2h-3.8l-1 4.2H8.4l1-4.2H5.5v.8h-4V4.2z"/></symbol>
+  <symbol id="bobby-icon-m4a1s" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 4.4h3.5v.8h4.5V3h8v2.1h6.5v-.7h10.5v2.6H24v-.5h-6.5v1.7h-1.8l.5 5h-2.2l-.5-5h-3l-1 4H7.5l.8-4H5v.8H1.5V4.4z"/><path d="M11 4.4h5"/></symbol>
+  <symbol id="bobby-icon-galil" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 4.6h8V3.6h12v1.4h11v1.4h-11v1.8h-2.8l1.2 5.4h-2.4l-1.2-5.4h-4.5l-1 4.2H8.6l1-4.2H1.5V4.6z"/><path d="M3.5 6.4h4.2"/></symbol>
+  <symbol id="bobby-icon-famas" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2.5 5.2h4V2.5h15.5v2.7h10.5v1.6H22v1.8h-4.2l-.8 4.4h-2.4l.8-4.4h-4.5l-.6 4.8H7.8l.6-4.8H2.5V5.2z"/><rect x="8.5" y="4" width="11.5" height="1.5"/></symbol>
+  <symbol id="bobby-icon-aug" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2 5.2h9.5V2.8h7.5v2.4h14v1.6H23v1.6h-1.8l.8 4.2h-2.2l-.8-4.2h-4.2l-.6 4.2h-2.2l.6-4.2H9l-.5 4.8H6.2l.5-4.8H2V5.2z"/></symbol>
+  <symbol id="bobby-icon-sg553" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 5.2h9V3.8h1.5V2.5h5.5v1.3h1.5v1.4h14.5v1.6H20v1.8h-2.2l1 5h-2.4l-1-5h-3.8l-1 4.2H8.4l1-4.2H1.5V5.2z"/></symbol>
+  <symbol id="bobby-icon-awp" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 6h8.5V4.8h2V2.6h9v2.2h1.5V6H32V5.2h2.5v2.8H32V7.4H21v1.8h-3.8v3.6h-2.6V9.2H10L8.8 12.2H1.5V6z"/><rect x="4" y="7.8" width="3.8" height="2.2"/></symbol>
+  <symbol id="bobby-icon-ssg08" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 6.8l8-.8V5h2V3.2h7.5V5h1.5v1h14v1.1H20.5v1.2h-9.2L9 11.2H6.8l1.2-2.8-6.5.8V6.8z"/></symbol>
+  <symbol id="bobby-icon-nova" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 7.5L9.5 5.2h24.5v1.4H24.5v1.8h-6.5V6.6h-6.8L8.5 11.5H5.8l2-3.5-6.3 1.5V7.5z"/></symbol>
+  <symbol id="bobby-icon-xm1014" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1.5 5.2h8V4.2h24v1.5h-9.5v1.7H13l-1.2 4.8H9.2l1.2-4.8H5.5v1.2h-4V5.2z"/></symbol>
+  <symbol id="bobby-icon-mag7" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M7.5 3.8h22v2.4h-3.5v2h-9.5l-1.6 5.6h-3.6l1.5-5.6H7.5V3.8z"/><path d="M18 6.2h8"/></symbol>
+  <symbol id="bobby-icon-knife" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="butt" stroke-linejoin="miter"><path d="M3.5 6.8h8.5V5h1.8v1.5h13.5l5.2 2.2c-2.8 1.8-6.8 2.6-12.5 2.6h-6.2V12.5H12v-1.8H3.5V6.8z"/></symbol>
+  <symbol id="bobby-icon-skull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a7.6 7.6 0 0 0-4.8 13.5v3.5h9.6V17A7.6 7.6 0 0 0 12 3.5zM10.5 20.5v-3m3 3v-3M11.4 14.9h1.2"/><circle cx="9" cy="11.5" r="1.2"/><circle cx="15" cy="11.5" r="1.2"/></symbol>
+</svg>
+  <header class="top shell">
+    <h1 id="title"><img class="brand-mark" src="assets/brand/cs2ai-logo-32.png" srcset="assets/brand/cs2ai-logo-64.png 2x" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">CS2.AI</span><span class="slash">//</span><span>Scout Workbench</span></h1>
+    <nav id="workbench-history" aria-label="Workbench history" hidden>
+      <button type="button" id="workbench-back" class="quiet" aria-label="Back" title="Back" disabled>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+      </button>
+      <button type="button" id="workbench-forward" class="quiet" aria-label="Forward" title="Forward" disabled>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5 7 7-7 7M19 12H5"/></svg>
+      </button>
+    </nav>
+    <span class="build-tag" id="edition-chip">Offline preview</span>
+    <nav class="breadcrumbs" aria-label="Current workspace">
+      <span id="workspace-crumb-label">Workspace</span>
+      <button type="button" id="workspace-crumb-home" class="crumb-link" aria-label="Workspace home" hidden>Workspace</button>
+      <span class="crumb-slash" aria-hidden="true">/</span>
+      <span id="tools-crumb-group" class="crumb-group" hidden><button type="button" id="tools-crumb" class="crumb-link" aria-label="Tools hub">Tools</button><span class="crumb-slash" aria-hidden="true">/</span></span>
+      <strong id="workbench-crumb" aria-current="page">Team Library</strong>
+    </nav>
+    <button type="button" id="scope-trigger" class="quiet compact-info" popovertarget="capabilities">
+      <span class="info-symbol" aria-hidden="true">i</span> Scope
+    </button>
+    <span id="parser-status" class="workbench-status" role="status">Offline preview</span>
+    <span class="header-local">Local processing</span>
+    <section id="capabilities" class="panel capabilities workbench-popover" popover aria-labelledby="capabilities-heading">
+      <div class="popover-heading"><h2 id="capabilities-heading">Parser scope</h2>
+        <button class="quiet popover-close" type="button" popovertarget="capabilities" popovertargetaction="hide" aria-label="Close scope details">×</button>
+      </div>
+      <div class="capabilities-line">
+        <strong id="supported-maps-heading">Dust II pistol sample</strong>
+        <div id="capability-details">
+          <p id="unavailable-capabilities">Out of scope: full-buy and eco rounds, other maps, automatic match reconciliation, and a saved folder library.</p>
+          <span id="parser-edition" class="edition-note" data-package-state="offline-html">Offline sample only. For real demos, open Start CS2.AI.exe from the extracted CS2.AI ZIP.</span>
+          <p id="parser-detail">Real recordings require the local CS2.AI parser.</p>
+          <p id="pistol-scope">Historical CT setup counts, timestamped utility, and sampled player routes. R1 and R13 count only when the recording verifies them.</p>
+          <p id="projection-capability" hidden></p>
+          <p id="overlay-capability" hidden>Local callout comparison is configured. Overlay labels stay separate from the demo’s own labels.</p>
+          <p>CS2.AI reports recorded events, not team calls or intent.</p>
+        </div>
+      </div>
+    </section>
+
+
+  </header>
+
+  <dialog id="settings-dialog" class="settings-modal" aria-labelledby="settings-heading">
+    <div class="popover-heading"><h2 id="settings-heading">Settings</h2>
+      <button class="quiet" type="button" id="settings-close" aria-label="Close settings">Close</button>
+    </div>
+    <div class="settings-layout">
+    <div class="settings-tabs" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
+      <button class="quiet" type="button" role="tab" id="settings-db-tab" aria-selected="true" aria-controls="settings-db-panel">Database</button>
+      <button class="quiet" type="button" role="tab" id="settings-folders-tab" aria-selected="false" aria-controls="settings-folders-panel" tabindex="-1">Folders</button>
+      <button class="quiet" type="button" role="tab" id="settings-training-tab" aria-selected="false" aria-controls="settings-training-panel" tabindex="-1">Training Data</button>
+    </div>
+    <section id="settings-db-panel" role="tabpanel" aria-labelledby="settings-db-tab">
+      <section class="settings-section" aria-labelledby="database-footprint">
+        <h3 id="database-footprint">Storage on this PC</h3>
+        <p id="storage-summary" aria-live="polite"></p>
+        <p class="evidence-note">Includes SQLite’s write-ahead log when present.</p>
+      </section>
+      <section class="settings-section" aria-labelledby="database-maintenance">
+        <h3 id="database-maintenance">Maintenance</h3>
+        <p class="evidence-note">Optimize reclaims unused space without removing analyses.</p>
+        <div class="storage-actions">
+          <button class="quiet" type="button" id="db-optimize">Optimize Database</button>
+          <button class="quiet" type="button" id="db-reset">Reset Database</button>
+          <button class="quiet" type="button" id="db-training">Manage Training Data</button>
+        </div>
+      </section>
+      <details id="storage-advanced">
+        <summary>Advanced cleanup</summary>
+        <div class="storage-actions">
+          <button class="quiet" type="button" id="prune-missing">Review missing analyses</button>
+          <label>Older than <select id="prune-age"><option value="30">30 days</option><option value="60">60 days</option><option value="90" selected>90 days</option></select></label>
+          <button class="quiet" type="button" id="prune-old">Review old analyses</button>
+        </div>
+      </details>
+      <section id="prune-confirm" class="storage-confirm" hidden aria-labelledby="prune-prompt">
+        <strong id="prune-prompt"></strong>
+        <p id="prune-impact"></p>
+        <button class="quiet" type="button" id="prune-export-verdicts" hidden>Export review verdicts first</button>
+        <button class="quiet" type="button" id="prune-cancel">Cancel</button>
+        <button class="quiet" type="button" id="prune-apply">Remove saved analyses</button>
+      </section>
+      <p id="storage-notice" role="status" aria-live="polite"></p>
+    </section>
+    <section id="settings-folders-panel" role="tabpanel" aria-labelledby="settings-folders-tab" hidden>
+      <div class="popover-heading"><h3>Demo folders</h3>
+        <button class="quiet" type="button" id="settings-folder-add">Add folder</button>
+      </div>
+      <p class="evidence-note">Select one folder or All folders from Home. Removing a folder does not delete its files or saved analyses.</p>
+      <p id="settings-folder-status" class="evidence-note" role="status"></p>
+      <ul id="settings-folder-list" class="settings-folder-list" aria-label="Saved demo folders"></ul>
+    </section>
+    <section id="settings-training-panel" role="tabpanel" aria-labelledby="settings-training-tab" hidden>
+      <h3>Training Data</h3>
+      <p class="evidence-note">Manage imported training sets. These actions don’t change saved demos or Studio’s original labels.</p>
+      <button class="quiet" type="button" id="settings-training-import">Import JSON or ZIP</button>
+      <div class="training-table-scroll"><table id="settings-training-table">
+        <caption class="sr-only">Imported dataset sets</caption>
+        <thead><tr><th scope="col">Set</th><th scope="col">Origin</th><th scope="col">Stored rounds</th><th scope="col">Annotations</th><th scope="col" title="Unresolved duplicate conflicts">Dupes</th><th scope="col" title="Anonymous demo aliases need a verified demo SHA-256 or an unambiguous filename prefix before replay overlays and evaluations can link them.">Unlinked</th><th scope="col">Alias flags</th><th scope="col">Needs review</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="settings-training-sets"></tbody>
+      </table></div>
+      <details id="settings-training-inspect" hidden>
+        <summary id="settings-training-inspect-title">Set details</summary>
+        <pre id="settings-training-inspect-data"></pre>
+      </details>
+      <section class="settings-section">
+        <h3>Export Clean Pack</h3>
+        <label for="settings-training-export-set">Set</label>
+        <select id="settings-training-export-set"><option value="">All compatible sets</option></select>
+        <label for="settings-training-export-split">Split</label>
+        <select id="settings-training-export-split"><option value="">All clean splits</option><option value="train_fewshot">Few-shot training</option><option value="golden_eval">Golden evaluation</option><option value="unassigned">Unassigned</option></select>
+        <label for="settings-training-source-origin">Source origin (optional)</label>
+        <input type="text" id="settings-training-source-origin" maxlength="128" placeholder="e.g. codex_agent">
+        <button class="quiet" type="button" id="settings-training-export">Export Clean Pack</button>
+      </section>
+      <section class="settings-section">
+        <h3>Maintenance</h3>
+        <p class="evidence-note">Clear Quarantine dismisses duplicate markers only. Unlinked rounds, review status, and all saved labels are kept.</p>
+        <button class="quiet" type="button" id="settings-training-clear">Clear Quarantine</button>
+        <button class="quiet" type="button" id="settings-training-reset">Reset Training Data</button>
+      </section>
+      <p id="settings-training-status" role="status"></p>
+    </section>
+    </div>
+  </dialog>
+  <dialog id="studio-import-dialog" class="settings-modal studio-import-modal" aria-labelledby="studio-import-title">
+    <div class="popover-heading">
+      <h2 id="studio-import-title">Import dataset JSON or ZIP</h2>
+      <button class="quiet" type="button" id="studio-import-close">Close</button>
+    </div>
+    <p class="evidence-note">Import a Training Pack v2, agent round JSON, or ZIP containing JSON files. This saves into a separate dataset, not your Studio annotations.</p>
+    <label for="studio-import-file">JSON or ZIP file</label>
+    <input id="studio-import-file" type="file" accept=".json,.zip,application/json,application/zip">
+    <label for="studio-import-set">Dataset set ID</label>
+    <input id="studio-import-set" type="text" maxlength="96" spellcheck="false" placeholder="dot_5.5.3_mirage">
+    <label for="studio-import-origin">Origin</label>
+    <select id="studio-import-origin">
+      <option value="agent">Agent</option><option value="human">Human</option><option value="corrected">Corrected</option>
+    </select>
+    <p id="studio-import-origin-hint" class="evidence-note" role="status" hidden></p>
+    <label for="studio-import-conflict">Duplicate handling</label>
+    <select id="studio-import-conflict">
+      <option value="quarantine_dupes">Quarantine duplicates (recommended)</option>
+      <option value="replace_set_rounds">Replace matching rounds in this non-human set</option>
+      <option value="reject">Reject import on duplicates</option>
+    </select>
+    <div class="storage-actions">
+      <button id="studio-import-preview" class="quiet" type="button" disabled>Preview Import</button>
+      <button id="studio-import-commit" class="quiet" type="button" disabled>Commit Import</button>
+    </div>
+    <p id="studio-import-status" role="status" aria-live="polite"></p>
+    <div id="studio-import-summary" hidden>
+      <pre id="studio-import-counts"></pre>
+      <details id="studio-import-issues" hidden><summary>Review import warnings</summary><pre></pre></details>
+    </div>
+    <p class="evidence-note">Existing human labels are protected. Use a new set ID to keep a separate version.</p>
+  </dialog>
+  <dialog id="inventory-path-dialog" class="settings-modal" aria-labelledby="inventory-path-title">
+    <div class="popover-heading"><h2 id="inventory-path-title">Full path</h2>
+      <button class="quiet" type="button" id="inventory-path-close">Close</button>
+    </div>
+    <label class="inventory-path-detail" for="inventory-path-value">
+      <span id="inventory-path-label">Local path</span>
+      <textarea id="inventory-path-value" rows="3" readonly spellcheck="false"></textarea>
+    </label>
+    <button class="quiet" type="button" id="inventory-path-copy">Copy path</button>
+    <p id="inventory-path-status" class="evidence-note" role="status"></p>
+  </dialog>
+  <main class="shell">
+    <aside id="library-pane" aria-label="Library and scouting scope">
+      <nav id="library-nav" aria-label="Workspace navigation">
+      <div class="rail-item">
+        <button type="button" id="home-button" class="quiet" aria-label="Home" aria-controls="inventory-desk" hidden>
+          <svg class="sidebar-nav-icon" data-workspace-icon="nav-home" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+            <path d="M2 12.5 12 2.7 22 12.5M4.4 10.2V21.3H9.7V14.7H14.3V21.3H19.6V10.2"/>
+          </svg>
+        </button>
+        <span class="rail-tooltip" aria-hidden="true">Home</span>
+      </div>
+      <div class="rail-item">
+        <button type="button" id="tools-open" class="quiet" aria-label="Tools" aria-controls="tools-view" hidden>
+          <svg class="sidebar-nav-icon" data-workspace-icon="nav-tools" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.66 15.65 14.17 7.12C12.97 3.52 16.32 .42 19.69 1.65L16.95 4.38 17.55 6.45 19.62 7.04 22.2 4.45C23.35 7.85 20.53 10.9 16.78 9.82L8.37 18.24C8.98 20.42 7.19 22.47 4.98 22.47C3.03 22.47 1.52 20.89 1.52 19.04C1.52 16.82 3.55 15.08 5.66 15.65Z"/>
+            <circle cx="4.98" cy="19.04" r="1.62"/>
+          </svg>
+        </button>
+        <span class="rail-tooltip" aria-hidden="true">Tools</span>
+      </div>
+      <div class="rail-item">
+        <button type="button" id="settings-open" class="quiet" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings-dialog" hidden>
+          <svg class="sidebar-nav-icon" data-workspace-icon="nav-settings" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+            <path d="M10.35 1.6H13.65L14.05 4.17Q15.14 4.47 16.02 5.02L18.14 3.46 20.54 5.86 18.98 7.98Q19.53 8.86 19.83 9.95L22.4 10.35V13.65L19.83 14.05Q19.53 15.14 18.98 16.02L20.54 18.14 18.14 20.54 16.02 18.98Q15.14 19.53 14.05 19.83L13.65 22.4H10.35L9.95 19.83Q8.86 19.53 7.98 18.98L5.86 20.54 3.46 18.14 5.02 16.02Q4.47 15.14 4.17 14.05L1.6 13.65V10.35L4.17 9.95Q4.47 8.86 5.02 7.98L3.46 5.86 5.86 3.46 7.98 5.02Q8.86 4.47 9.95 4.17Z"/>
+            <circle cx="12" cy="12" r="5.05"/>
+          </svg>
+        </button>
+        <span class="rail-tooltip" aria-hidden="true">Settings</span>
+      </div>
+      </nav>
+    <section class="panel intake" aria-labelledby="library-heading">
+      <div class="intake-header">
+        <div class="library-heading-group">
+          <h2 id="library-heading">Team Library</h2>
+          <p class="library-sublabel">Recording sources</p>
+          <button type="button" id="library-summary" class="quiet" popovertarget="import-popover" title="Show recording import results" hidden></button>
+          <section id="import-popover" class="workbench-popover" popover role="dialog" aria-label="Recording import results">
+            <button class="quiet popover-close" type="button" popovertarget="import-popover" popovertargetaction="hide" aria-label="Close recording import results">×</button>
+          </section>
+        </div>
+        <button type="button" class="quiet" id="library-edit" aria-expanded="false" aria-controls="library-source-actions library-settings" hidden>Change selection</button>
+        <div class="library-actions" id="library-source-actions">
+          <button type="button" class="quiet" id="sample-button" hidden><svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-9-2 10"/></svg>Use synthetic sample</button>
+          <label class="file-picker" for="demo-files">
+            <input type="file" id="demo-files" multiple accept=".dem,.zst,.json,.zip" aria-describedby="library-note">
+            <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg><span>Choose local files</span>
+          </label>
+          <label class="file-picker" for="demo-folder" id="folder-picker-label" hidden>
+            <input type="file" id="demo-folder" multiple aria-describedby="folder-session-note">
+            <svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V5h7l2 2h10v13H2z"/></svg><span>Choose a folder</span>
+          </label>
+          <button type="button" class="quiet" id="folder-picker-button" hidden><svg class="ic" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V5h7l2 2h10v13H2z"/></svg>Choose a folder</button>
+        </div>
+      </div>
+
+      <div id="library-settings">
+      <section id="remembered-library" class="remembered-library" aria-labelledby="remembered-heading" hidden>
+        <div>
+          <h3 id="remembered-heading">Demo folder</h3>
+          <p id="remembered-status" class="folder-note" role="status" aria-live="polite"></p>
+          <p id="remembered-error" class="library-alert" role="alert" hidden></p>
+        </div>
+        <div id="remembered-controls" class="library-actions">
+          <label id="remembered-root-label" class="remembered-root" hidden>Show folder
+            <select id="remembered-root" aria-describedby="remembered-status"></select>
+          </label>
+          <button type="button" class="quiet" id="remembered-pick">Add folder</button>
+          <button type="button" class="quiet" id="remembered-manage" aria-haspopup="dialog" aria-controls="settings-dialog" hidden>Manage folders</button>
+          <button type="button" class="quiet" id="remembered-use" hidden>Show remembered folder</button>
+          <button type="button" class="quiet" id="remembered-refresh">Refresh list</button>
+          <button type="button" class="quiet" id="remembered-disconnect">Forget folder</button>
+          <label id="remembered-subfolders-label" class="remembered-subfolders" hidden><input type="checkbox" id="remembered-subfolders" aria-describedby="remembered-status"> Include subfolders</label>
+        </div>
+      </section>
+
+      <div id="library-selection" class="library-selection" hidden>
+        <div id="selection-meta"></div>
+        <ul id="file-list" class="file-list" aria-label="Selected recording files" hidden></ul>
+      </div>
+      <p id="library-alert" class="library-alert" role="alert" hidden></p>
+      <div id="batch-results-home">
+      <section id="batch-results" class="batch-results" aria-labelledby="batch-status" hidden>
+        <h3 id="batch-status"></h3>
+        <ul id="batch-source-list" aria-label="Recording import results"></ul>
+      </section>
+      </div>
+      <div class="intake-foot">
+        <p id="library-note">Choose a demo folder in the Windows app to start.</p>
+        <div class="intake-confirmation" id="intake-confirmation">
+        <label class="scope-choice" id="scout-mode-control" for="scout-mode" hidden>Read
+          <select id="scout-mode">
+            <option value="pistols">Pistol rounds</option>
+            <option value="regulation">Regulation rounds</option>
+          </select>
+        </label>
+        <div id="scout-home">
+          <button type="button" class="primary" id="scout-button" aria-describedby="library-note" disabled><span id="scout-label">Confirm &amp; Scout</span><span aria-hidden="true">→</span></button>
+        </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    </aside>
+    <div id="workbench-canvas">
+    <div id="workspace-controls" hidden></div>
+    <div id="inventory-desk">
+      <section id="inventory-home-empty" class="panel welcome" aria-labelledby="inventory-home-heading" hidden>
+        <div class="welcome-box">
+          <h2 id="inventory-home-heading">Demo library</h2>
+          <p>Add a local demo folder under Recording sources. If a saved folder is unavailable, make it accessible or choose another one.</p>
+        </div>
+      </section>
+      <section id="folder-inventory" class="folder-inventory" aria-labelledby="folder-inventory-heading" hidden>
+        <div class="folder-heading">
+          <div class="folder-title">
+            <h3 id="folder-inventory-heading">Folder inventory</h3>
+            <p id="folder-inventory-status" class="folder-note"></p>
+            <p id="folder-location" class="folder-location" hidden>
+              <span>Selected folder</span>
+              <button class="quiet path-button" id="folder-location-view" type="button" aria-label="Show full selected folder path" aria-haspopup="dialog" aria-controls="inventory-path-dialog"></button>
+            </p>
+          </div>
+          <div class="folder-header-actions">
+            <p id="folder-selection-count" class="pill map-pill" role="status">0 of 5 selected</p>
+            <button type="button" class="quiet" id="folder-clear" disabled>Clear selection</button>
+            <span id="folder-cta-slot"></span>
+          </div>
+        </div>
+        <div id="folder-tools" class="folder-tools" hidden>
+          <label for="folder-analysis-filter" id="folder-filter-label" hidden>Show <select id="folder-analysis-filter"><option value="all">All</option><option value="not_analyzed">Not analyzed</option><option value="analyzed">Analyzed</option><option value="needs_rescout">Needs re-scout</option></select></label>
+          <label for="folder-search">Find a demo <input type="search" id="folder-search" placeholder="Filter by filename" autocomplete="off"></label>
+        </div>
+        <section id="identify-batch" class="identify-batch" aria-label="Identify demo teams" hidden>
+          <div class="identify-batch-controls">
+            <button class="quiet" id="identify-all-teams" type="button" aria-describedby="identify-batch-note">Identify all teams</button>
+            <button class="quiet" id="identify-batch-stop" type="button" hidden>Stop after current</button>
+            <span id="identify-batch-note" class="folder-note"></span>
+          </div>
+          <p id="identify-batch-status" class="folder-note" role="status" aria-live="polite" tabindex="-1"></p>
+        </section>
+        <div id="folder-table-scroll" role="region" aria-label="Recording inventory" tabindex="0">
+        <ul id="folder-file-list" class="file-list folder-file-list" aria-label="Demo recordings in selected folder"></ul>
+        <p id="folder-empty-filter" class="folder-note" hidden>No recordings match this filter.</p>
+        <div class="folder-pagination"><button type="button" class="quiet" id="folder-more" aria-controls="folder-file-list" hidden>Show more recordings</button></div>
+        <p id="folder-session-note" class="folder-note"><strong>Choose again when you reopen CS2.AI.</strong> Folder inventory is available only in this session. Listing only checks filenames and file sizes; no recording is read or parsed until you confirm Scout.</p>
+        <p id="folder-remembered-note" class="folder-note" hidden><strong>Remembered on this computer.</strong> Only filenames and metadata are listed on reopen. Select recordings and confirm Scout to read them. Forgetting the folder never deletes demos.</p>
+        </div>
+      </section>
+    </div>
+    <section id="tools-view" aria-label="Tools workspace" hidden>
+      <section id="tools-hub" class="tools-page" data-tools-page="hub" aria-labelledby="tools-heading">
+        <header class="tools-heading">
+          <h2 id="tools-heading" tabindex="-1">Tools</h2>
+          <p class="evidence-note">Work from saved analyses. Demo evidence stays on this PC, and these tools never run the parser.</p>
+        </header>
+        <div class="tools-hub-grid" aria-label="Tools">
+          <button id="tool-card-review" class="panel tools-hub-card" type="button" data-open-tool="review" aria-controls="review-queue-view">
+            <span class="tool-card-number" aria-hidden="true">01</span>
+            <strong>Review Queue</strong>
+            <span>Check flagged tactics at the exact replay tick and save your verdict.</span>
+          </button>
+          <button id="tool-card-studio" class="panel tools-hub-card" type="button" data-open-tool="studio" aria-controls="tactical-studio">
+            <span class="tool-card-number" aria-hidden="true">02</span>
+            <strong>Tactical Studio</strong>
+            <span>Draw on the replay, tag what happened, and export annotated rounds.</span>
+          </button>
+          <button id="tool-card-inspector" class="panel tools-hub-card" type="button" data-open-tool="inspector" aria-controls="audit-view">
+            <span class="tool-card-number" aria-hidden="true">03</span>
+            <strong>Evidence &amp; Findings Inspector</strong>
+            <span>Inspect recorded fields and download the saved evidence and findings.</span>
+          </button>
+          <button id="tool-card-diagnostics" class="panel tools-hub-card" type="button" data-open-tool="diagnostics" aria-controls="diagnostics-view">
+            <span class="tool-card-number" aria-hidden="true">04</span>
+            <strong>Session Diagnostics</strong>
+            <span>Check parser and cache activity, see disk use, or export your verdicts.</span>
+          </button>
+        </div>
+      </section>
+      <section id="review-queue-view" class="panel tool-card tools-page" data-tools-page="review" aria-labelledby="review-queue-heading" hidden>
+        <div class="tool-card-title"><h2 id="review-queue-heading" tabindex="-1">Review Queue</h2>
+          <button class="quiet" id="review-refresh" type="button">Refresh</button>
+        </div>
+        <p class="evidence-note">Verify flags at their recorded replay point. Verdicts and notes stay on this PC.</p>
+        <div class="tool-actions review-filters" role="group" aria-label="Review Queue filter">
+          <button class="quiet" type="button" data-review-filter="unsure" aria-pressed="true">Unsure / Partial</button>
+          <button class="quiet" type="button" data-review-filter="lurk" aria-pressed="false">Lurk Calls</button>
+          <button class="quiet" type="button" data-review-filter="reviewed" aria-pressed="false">Reviewed</button>
+        </div>
+        <div class="review-map-filters" role="group" aria-label="Recording filters">
+          <label for="review-map">Map</label>
+          <select id="review-map"><option value="">All maps</option></select>
+          <label class="review-hide-option"><input id="review-hide-unaudited" type="checkbox" checked> Hide unaudited maps</label>
+        </div>
+        <p id="review-status" class="tool-status" role="status" aria-live="polite"></p>
+        <ol id="review-list" class="review-list" aria-label="Flagged findings"></ol>
+        <div class="tool-actions review-pages">
+          <button class="quiet" id="review-prev" type="button" hidden>Previous page</button>
+          <button class="quiet" id="review-next" type="button" hidden>Next page</button>
+        </div>
+      </section>
+      <section id="tactical-studio" class="tools-page tools-page-studio" data-tools-page="studio" aria-label="Tactical Studio" tabindex="-1" hidden></section>
+      <section id="audit-view" class="panel tool-card tools-page" data-tools-page="inspector" aria-labelledby="audit-heading" hidden>
+        <h2 id="audit-heading" tabindex="-1">Evidence &amp; Findings Inspector</h2>
+        <label class="tool-field" for="audit-demo">Saved demo <select id="audit-demo" disabled><option value="">Choose saved analysis…</option></select></label>
+        <p id="audit-status" class="tool-status" role="status" aria-live="polite"></p>
+        <dl id="audit-versions" class="tool-metadata" hidden></dl>
+        <h4 id="audit-coverage-heading" hidden>Recorded field coverage</h4>
+        <dl id="audit-coverage" class="tool-metadata" hidden></dl>
+        <p class="evidence-note">Downloads are local JSON files and may contain player names or match details.</p>
+        <div class="tool-actions">
+          <button class="quiet" id="audit-download-evidence" type="button" disabled>Download Evidence JSON</button>
+          <button class="quiet" id="audit-download-findings" type="button" disabled>Download Findings JSON</button>
+        </div>
+      </section>
+      <section id="diagnostics-view" class="panel tool-card tools-page" data-tools-page="diagnostics" aria-labelledby="tool-diagnostics-heading" hidden>
+        <div class="tool-card-title">
+          <h2 id="tool-diagnostics-heading" tabindex="-1">Session Diagnostics</h2>
+          <button class="quiet" id="tool-diagnostics-refresh" type="button">Refresh</button>
+        </div>
+        <p id="tool-diagnostics-status" class="tool-status" role="status" aria-live="polite"></p>
+        <dl id="tool-diagnostics" class="tool-metadata" aria-label="Current session counts"></dl>
+        <div class="tool-actions">
+          <button class="quiet" id="tools-database" type="button">Settings → Database</button>
+          <button class="quiet" id="audit-download-verdicts" type="button">Export Review Verdicts (JSON)</button>
+        </div>
+        <p id="audit-verdict-status" class="tool-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+    <div id="report-view">
+    <div id="scope-sidebar" role="region" aria-label="Replay toolbar">
+      <header class="panel worksheet-scope">
+        <div class="scope-identity sr-only">
+          <h2 id="scout-heading" tabindex="-1">CT pistol openings</h2>
+          <span class="workbench-status" id="source-pill">Synthetic</span>
+        </div>
+
+        <div id="batch-team-controls" class="real-controls batch-team-controls" hidden>
+          <label for="batch-map"><span id="batch-map-label">Map</span> <select id="batch-map"></select></label>
+          <label for="batch-team"><span id="batch-team-label">Team</span> <select id="batch-team"></select></label>
+          <label id="pistol-side-control" for="pistol-side" hidden>Side <select id="pistol-side">
+            <option id="pistol-side-recorded" value="">As recorded</option><option value="CT">CT</option><option value="T">T</option>
+          </select></label>
+          <label id="regulation-side-control" for="regulation-side" hidden>Side <select id="regulation-side">
+            <option value="">Both sides</option><option value="CT">CT</option><option value="T">T</option>
+          </select></label>
+          <label id="report-recording-control" for="report-recording" hidden>Recording <select id="report-recording"></select></label>
+          <label id="regulation-round-control" class="keyboard-round-select" for="regulation-round" hidden>Source round <select id="regulation-round"></select></label>
+          <label id="regulation-first-kill-control" for="regulation-first-kill" hidden>First kill <select id="regulation-first-kill">
+            <option value="">Any</option><option value="for">For</option><option value="against">Against</option>
+            <option value="unresolved">Unresolved</option>
+          </select></label>
+          <details class="workbench-details" id="regulation-filters" hidden>
+            <summary>More filters <span id="regulation-filter-count" hidden></span></summary>
+            <div class="real-controls">
+              <label for="regulation-economy">Freeze-end loadout <select id="regulation-economy">
+                <option value="">Any loadout</option><option value="full">Rifle-heavy</option>
+                <option value="strict_eco">Minimal kit</option><option value="mixed">Mixed kit</option>
+                <option value="unknown">Unknown loadout</option><option value="not_applicable">Pistol round</option>
+              </select></label>
+            </div>
+          </details>
+          <span id="batch-team-note" class="sr-only">Rounds follow the selected recording scope.</span>
+          <div id="scope-toolbar-summary"></div>
+        </div>
+      </header>
+
+        <div class="rounds" id="pistol-rounds">
+          <div id="round-list" class="round-list" role="group" aria-label="Pistol rounds"></div>
+        </div>
+        <div id="regulation-pills" class="round-list" role="group" aria-label="Regulation rounds" hidden></div>
+
+    </div>
+    <section id="welcome-panel" class="panel welcome">
+      <div class="welcome-box">
+        <div class="workspace-id"><svg class="workspace-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M15 13l-2 2 2 2"/></svg><span>Scouting workspace</span></div>
+        <h2>No scout loaded</h2>
+        <p id="welcome-note">Choose your demo folder to start. Previously analyzed demos open without parsing again.</p>
+        <div class="workflow-trail" aria-hidden="true"><span>01 · Select</span><i>›</i><span>02 · Scout</span><i>›</i><span>03 · Review</span></div>
+      </div>
+    </section>
+    <div id="result-panel" class="workspace" hidden>
+      <section id="scope-workbench" class="scope-workbench" aria-labelledby="scope-heading" hidden>
+        <div class="scope-dialog"><div class="scope-intro"><span class="mini-kicker">Report scope</span>
+        <h2 id="scope-heading">Choose a map</h2><p id="scope-note"></p></div><div id="scope-choices"></div><div id="scope-recovery"></div></div>
+      </section>
+      <section class="panel scout-panel" aria-labelledby="finding-heading">
+        <h3 id="finding-heading" class="worksheet-subhead">Findings</h3>
+        <div class="finding" id="finding"></div>
+        <div class="findings-context" id="findings-context-home">
+          <p class="evidence-note" id="evidence-note"></p>
+          <details id="findings-method" hidden>
+            <summary id="findings-method-label" aria-label="How findings are counted" title="How findings are counted">?</summary>
+            <p id="findings-method-content"></p>
+            <div id="findings-method-extra"></div>
+          </details>
+        </div>
+        <section id="scout-brief-card" aria-labelledby="scout-brief-heading" hidden>
+          <h4 id="scout-brief-heading">5-Minute Scout Brief</h4>
+          <p id="scout-brief-scope" class="story-proof"></p>
+          <label id="scout-brief-cohort-choice" for="scout-brief-cohort" hidden>Lineup
+            <select id="scout-brief-cohort"></select>
+          </label>
+          <dl id="scout-brief-rows"></dl>
+          <details id="scout-brief-coverage" class="workbench-details">
+            <summary>Scout sample coverage</summary>
+            <p id="scout-brief-note" class="story-proof"></p>
+            <p id="scout-brief-batch2-note" class="story-proof" hidden></p>
+            <p id="scout-brief-utility-note" class="story-proof" hidden>Mirage, first 25 seconds after freeze, ending sooner at a verified plant or round result. A recorded landing does not identify a named zone; unavailable evidence does not prove there was no smoke. Site comparisons require reviewed landing geometry and matching buy tiers. An elevated sample needs four smoke-and-plant rounds across two verified distinct matches and four comparable plant rounds without the smoke. Separate recordings can show the same match; without verified match IDs, patterns are descriptive only.</p>
+          </details>
+        </section>
+        <p class="evidence-note" id="opening-conversion-coverage" hidden></p>
+        <details class="workbench-details opening-conversion" id="opening-conversion" name="round-finding" hidden>
+          <summary id="opening-conversion-summary">Opening kill conversion</summary>
+          <div id="opening-conversion-content"></div>
+        </details>
+        <div class="prep-brief-controls" id="prep-brief-controls" hidden>
+          <button type="button" class="quiet" id="copy-prep-brief">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3H4.25C3.56 3 3 3.56 3 4.25v8.5C3 13.44 3.56 14 4.25 14h7.5c.69 0 1.25-.56 1.25-1.25v-8.5C13 3.56 12.44 3 11.75 3H10M6 2h4v3H6zM6 8h4m-4 3h4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="copy-prep-brief-label">Copy Prep Brief</span>
+          </button>
+          <span class="brief-scope" id="prep-brief-scope">+5 s snapshot scope</span>
+          <p id="prep-brief-status" class="evidence-note" role="status" aria-live="polite"></p>
+          <div class="prep-brief-fallback" id="prep-brief-fallback" hidden>
+            <label for="prep-brief-text">Prep Brief text</label>
+            <textarea id="prep-brief-text" rows="6" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+        <div class="setup-utility" id="setup-utility" hidden></div>
+          <details class="workbench-details loadout-setups" id="loadout-setups" hidden>
+            <summary id="loadout-setups-summary">+5 s setups by loadout</summary>
+            <div class="loadout-setups-content">
+              <p id="loadout-setups-gear-coverage" hidden></p>
+              <p id="loadout-setups-coverage" hidden></p>
+              <p id="loadout-setups-finding" hidden></p>
+              <p id="loadout-setups-caveat" hidden></p>
+              <button type="button" class="event-link" id="loadout-setups-example" hidden>Open exact +5 s example</button>
+              <p id="loadout-setups-example-note" hidden></p>
+              <div class="prep-brief-controls loadout-prep-brief-controls" id="loadout-prep-brief-controls" hidden>
+                <button type="button" class="quiet" id="copy-loadout-prep-brief" disabled>Copy loadout brief</button>
+                <p id="loadout-prep-brief-status" role="status"></p>
+                <div class="prep-brief-fallback" id="loadout-prep-brief-fallback" hidden>
+                  <label for="loadout-prep-brief-text">Select and copy this brief</label>
+                  <textarea id="loadout-prep-brief-text" rows="5" readonly spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                </div>
+              </div>
+            </div>
+          </details>
+
+        <div class="regulation-browser" id="regulation-browser" hidden>
+          <p class="round-context" id="first-kill-coverage" aria-live="polite" hidden></p>
+          <p class="round-context" id="regulation-economy-note"></p>
+          <div class="first-kill-proof" id="regulation-first-kill-proof" hidden>
+            <p class="round-context" id="regulation-first-kill-result"></p>
+            <button type="button" class="event-link" id="regulation-first-kill-jump" hidden>See first opposing kill</button>
+          </div>
+          <details class="workbench-details" id="regulation-coverage">
+            <summary id="regulation-coverage-summary">Round verification</summary>
+            <ul id="regulation-coverage-list"></ul>
+          </details>
+        </div>
+
+        <section id="round-story" class="round-story" aria-labelledby="story-heading" hidden>
+          <h3 id="story-heading">Round story</h3>
+          <dl class="story-list" id="round-story-list"></dl>
+          <details class="workbench-details" id="raw-five-second-details" hidden>
+            <summary>Positions at +5 s</summary>
+            <dl class="story-list" id="raw-five-second-list"></dl>
+          </details>
+          <p class="story-gaps" id="story-gaps" hidden></p>
+          <details class="workbench-details" id="opening-hit" name="round-finding" hidden>
+            <summary>Teammate hit the opening killer</summary>
+            <div id="opening-hit-content"></div>
+          </details>
+          <details class="workbench-details trade-story" id="trade-story" name="round-finding" hidden>
+            <summary>Trade observed</summary>
+            <div id="trade-story-content"></div>
+          </details>
+          <details class="workbench-details" id="flash-window" name="round-finding" hidden>
+            <summary>Damage during recorded flash window</summary>
+            <div id="flash-window-content"></div>
+          </details>
+        </section>
+        <details class="workbench-details setup-snapshot-details" id="setup-snapshot-details" name="round-finding" hidden>
+          <summary id="setup-snapshot-title">Positions at +10 s</summary>
+          <p class="setup-snapshot-status" id="setup-snapshot-status"></p>
+          <p class="evidence-note" id="setup-snapshot-readout"></p>
+          <p class="evidence-note" id="setup-snapshot-contact" hidden></p>
+          <div id="opening-comparison" hidden></div>
+          <button type="button" class="event-link" id="setup-snapshot-jump" hidden>See +10 s sample</button>
+          <p class="story-proof" id="setup-snapshot-note">Native demo labels at one time, not a hold or a called setup.</p>
+        </details>
+        <details class="workbench-details" id="round-evidence">
+          <summary>Contact and utility details</summary>
+          <p id="pistol-snapshot-status" class="story-proof missing-proof" hidden></p>
+          <div class="contacts" id="contact-panel" hidden>
+            <div id="contact-evidence"></div>
+          </div>
+          <details class="utility workbench-details scoped-evidence" id="utility-panel" name="round-finding">
+            <summary>Utility evidence</summary>
+            <p class="round-summary" id="round-summary"></p>
+            <div id="utility-timing-note" class="evidence-note" hidden></div>
+            <div id="utility-list"></div>
+          </details>
+        </details>
+      </section>
+
+      <section id="replay-panel" class="panel replay-panel" aria-labelledby="replay-heading">
+        <div class="panel-heading replay-header">
+          <h2 id="replay-heading" tabindex="-1">Round replay</h2>
+          <div class="replay-header-actions">
+            <span class="sr-only" id="replay-map"></span>
+            <button type="button" class="quiet" id="replay-back-tools" hidden>Back to Tools</button>
+            <button type="button" class="quiet" id="refresh-player-stats" title="Re-scout this local recording for HP and loadout" hidden>Refresh player stats</button>
+            <button type="button" class="quiet" id="replay-back-evidence" hidden>Back to evidence</button>
+          </div>
+        </div>
+        <p id="selected-round" class="sr-only"></p>
+        <div id="viewer"></div>
+        <details id="route-details" class="workbench-details" hidden>
+          <summary>Player routes and callouts</summary>
+          <div id="route-controls" class="real-controls route-controls" hidden>
+            <label for="route-team">Focus side <select id="route-team"></select></label>
+            <label for="route-player">Focus player <select id="route-player"></select></label>
+            <p id="route-note" class="evidence-note"></p>
+          </div>
+          <details id="route-segments" class="route-segments" hidden>
+            <summary id="route-segments-title">Recorded route segments</summary>
+            <ol id="route-segments-list"></ol>
+            <div id="route-segment-proof"></div>
+          </details>
+        </details>
+        <p class="sr-only" id="replay-foot">Schematic view from synthetic snapshots. Not a recorded demo or a claim about a real team.</p>
+        <p class="sr-only radar-diagnostic" id="radar-diagnostic" role="status" hidden></p>
+      </section>
+    </div>
+    </div>
+    </div>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <noscript><p class="panel noscript">Enable JavaScript to run the local preview.</p></noscript>
+  </main>
+
+  <footer class="shell footer">
+    <span class="status-brand">CS2.AI <b>//</b> EVIDENCE WORKBENCH</span>
+    <span class="local-only">Local prototype · No external uploads</span>
+    <span id="workbench-mode">Library</span>
+  </footer>
+</body>
+</html>

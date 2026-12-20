@@ -1,0 +1,184 @@
+/* Tactical Studio only; normal review and replay remain unchanged. */
+#tactical-studio { min-width:0; }
+#tactical-studio [hidden] { display:none !important; }
+#tactical-studio h2 { margin:0; font-size:.95rem; }
+#tactical-studio h3 { margin:.1rem 0 .4rem; font-size:.92rem; }
+#tactical-studio .studio-muted { color:#a9aab0; font-size:.85rem; margin:.3rem 0 .65rem; overflow-wrap:anywhere; }
+#tactical-studio .studio-scope,
+#tactical-studio .studio-controls,
+#tactical-studio .studio-export,
+#tactical-studio .studio-tag-group { display:flex; flex-wrap:wrap; gap:.45rem; align-items:flex-end; }
+#tactical-studio .studio-toolbar { display:flex; align-items:center; gap:.7rem; min-height:2.45rem; min-width:0;
+  padding:0 .3rem; margin:0 0 .35rem; border-bottom:1px solid #323842; }
+#tactical-studio .studio-toolbar h2 { flex:none; }
+#tactical-studio .studio-scope { flex:1 1 auto; min-width:0; flex-wrap:nowrap; align-items:center; margin:0; }
+#tactical-studio .studio-scope .studio-field { display:flex; flex:0 1 13rem; align-items:center; gap:.35rem; margin:0;
+  min-width:0; white-space:nowrap; font-size:.76rem; }
+#tactical-studio .studio-scope .studio-field:first-child { flex:1 1 25rem; }
+#tactical-studio .studio-scope .studio-field select { margin:0; min-width:0; height:1.85rem; padding:.13rem .35rem; }
+#studio-scope-status:empty { display:none; }
+#tactical-studio .studio-grid { display:grid; grid-template-columns:minmax(0,2.35fr) minmax(14rem,1fr); gap:.55rem; align-items:start; }
+#tactical-studio .studio-board,#tactical-studio .studio-inspector { min-width:0; padding:.25rem .30rem; background:transparent; }
+#tactical-studio .studio-inspector { border-inline-start:1px solid #303743; padding-inline-start:.55rem; }
+#tactical-studio .studio-field { color:#d6d6dc; display:block; min-width:0; margin:.25rem 0 .65rem; font-size:.84rem; }
+#tactical-studio .studio-field :is(select,input) { display:block; box-sizing:border-box; margin-top:.3rem; width:100%; }
+#tactical-studio :is(select,input,textarea) { color:#f7f7f8; background:#101014; border:1px solid #42424a; border-radius:.35rem; padding:.42rem .55rem; }
+#tactical-studio .studio-tag-group { margin:.35rem 0 .65rem; align-items:center; }
+#tactical-studio .studio-tag-group span { flex-basis:100%; margin:.1rem 0; }
+#tactical-studio button,#studio-download {
+  color:#f7f7f8; background:#26262e; border:1px solid #454555; border-radius:.35rem;
+  min-height:2.15rem; padding:.35rem .58rem; font-weight:600; font-size:.80rem;
+}
+#tactical-studio .studio-marker-controls button { min-height:1.72rem; padding:.17rem .44rem; font-size:.76rem; }
+#tactical-studio button:not(:disabled),#studio-download { cursor:pointer; }
+#tactical-studio :is(button,select,input,textarea,a):focus-visible { outline:2px solid #99beff; outline-offset:2px; }
+#tactical-studio button:disabled { opacity:.5; }
+#tactical-studio [aria-pressed="true"] { background:#33405b; border-color:#779de1; }
+#tactical-studio :is([data-side="T"],[data-studio-marker="gold"])[aria-pressed="true"] {color:#ffe187;background:#4b3a11;border-color:#eab308;}
+#tactical-studio :is([data-side="CT"],[data-studio-marker="blue"])[aria-pressed="true"] {color:#c0d8ff;background:#173459;border-color:#84b7ff;}
+#tactical-studio .studio-player-picker { border-block:1px solid #35353e; padding:.52rem 0; }
+#tactical-studio .studio-player-bar { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
+#studio-players-label { color:#d6d6dc; font-size:.84rem; font-weight:650; }
+#tactical-studio #studio-player-count { font-size:.74rem; margin:0 0 0 auto; }
+#tactical-studio #studio-clear-players { min-height:1.62rem; padding:.16rem .5rem; }
+#tactical-studio .studio-players-team { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem; margin:.38rem 0 .15rem; }
+#tactical-studio .studio-player-side { min-width:1.5rem; font-size:.73rem; font-weight:750; color:#c1c4d2; }
+#tactical-studio [data-studio-player] { display:inline-flex;align-items:baseline;gap:.2rem;min-width:0;
+  min-height:1.76rem;max-width:100%;padding:.16rem .46rem;border-radius:1rem;white-space:nowrap; }
+#tactical-studio .studio-player-chip-name {min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tactical-studio [data-bobby-player-id][role="button"]:not([aria-disabled="true"]) { cursor:pointer; }
+#tactical-studio [data-studio-selected="true"] > circle:first-of-type {
+  opacity:.82; fill-opacity:.28; stroke:#fff8d6; stroke-width:2.6;
+}
+#tactical-studio #studio-save:not(:disabled) { background:#42643c; border-color:#7c9e6e; }
+#tactical-studio #studio-viewer { margin:.20rem 0 .47rem; container:bobby-replay / inline-size; }
+#tactical-studio #studio-viewer .bobby-viewer__map { position:relative; }
+@media (max-width:999px), (max-height:679px) {
+  #tactical-studio #studio-viewer .bobby-viewer__schematic { max-height:490px; }
+}
+#tactical-studio .studio-canvas { position:absolute; z-index:1; pointer-events:none; }
+#tactical-studio .studio-canvas[data-drawing] { pointer-events:auto; touch-action:none; cursor:crosshair; }
+#tactical-studio .studio-timeline { margin:.35rem 0 0; padding:0; list-style:none; }
+#tactical-studio .studio-timeline [data-studio-annotation] { border-top:1px solid #36363e; padding:.45rem .12rem; overflow-wrap:anywhere; }
+#tactical-studio .studio-timeline [data-studio-annotation] p { margin:.20rem 0; }
+#tactical-studio .studio-timeline .studio-muted { border:0; padding:0; }
+#tactical-studio .studio-export { margin:.7rem 0; align-items:center; }
+#tactical-studio .studio-export .studio-field { margin:0; }
+#tactical-studio .studio-export-notes { display:flex; align-items:center; gap:.35rem; font-size:.85rem; }
+#tactical-studio .studio-export-notes input { accent-color:#84b7ff; }
+#studio-download { align-items:center; display:inline-flex; text-decoration:none; }
+#studio-export-preview { margin:.55rem 0; }
+#studio-json { display:block; width:100%; box-sizing:border-box; margin-top:.55rem; resize:vertical; }
+#studio-status { margin:.55rem 0; min-height:1.3em; color:#adcfbe; }
+@media (max-width:840px) {
+  #tactical-studio .studio-grid { grid-template-columns:minmax(0,1fr); }
+  #tactical-studio .studio-inspector { border-inline-start:0; border-top:1px solid #303743; padding-inline-start:.30rem; }
+}
+@media (max-width:525px) {
+  #tactical-studio .studio-toolbar { display:block; padding-bottom:.25rem; }
+  #tactical-studio .studio-toolbar h2 { margin-bottom:.2rem; }
+  #tactical-studio .studio-scope .studio-field { display:block; }
+  #tactical-studio .studio-scope .studio-field:first-child { flex:1 1 12rem; }
+  #tactical-studio .studio-scope .studio-field:last-child { flex:0 1 5rem; }
+  #tactical-studio .studio-scope .studio-field select { display:block; margin-top:.13rem; }
+}
+
+/* Structured annotation fields and the saved round-level call. */
+#tactical-studio .studio-round-call {padding:.45rem .55rem;margin:0 0 .65rem;min-width:0;
+  background:#1a202d;border:1px solid #38465b;border-radius:.35rem}
+#tactical-studio .studio-round-call-fields {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:.38rem}
+#tactical-studio .studio-round-call .studio-field {margin:.18rem 0 .42rem}
+#tactical-studio .studio-round-call .studio-field :is(input,select) {margin-top:.2rem;padding:.27rem .38rem}
+#tactical-studio .studio-section-label {margin:.45rem 0 .24rem;color:#d6d6df;font-size:.75rem;font-weight:650}
+#tactical-studio .studio-structure-pills {display:flex;flex-wrap:wrap;gap:.26rem;align-items:center}
+#tactical-studio .studio-structure-pills button,#studio-save-round-call,#studio-add-tag {
+  min-height:1.66rem;padding:.18rem .35rem;font-size:.72rem}
+#tactical-studio .studio-structure-pills [data-studio-exclusion][aria-pressed="true"] {
+  color:#ffc8b8;background:#432923;border-color:#cf8a73}
+#tactical-studio .studio-structure-pills [data-studio-custom-tag] {
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tactical-studio .studio-custom-entry {display:flex;gap:.25rem;margin:0 0 .25rem}
+#tactical-studio .studio-custom-entry input {flex:1 1 6rem;min-width:0;padding:.22rem .38rem}
+#studio-verdict-state:empty,#studio-custom-status:empty {display:none}
+
+#tactical-studio #studio-next-round {flex:none;min-height:1.85rem;padding:.13rem .38rem;font-size:.72rem;white-space:nowrap}
+#tactical-studio .studio-scope .studio-field:nth-of-type(2) {flex:0 1 11rem}
+@media (max-width:525px) {
+  #tactical-studio .studio-scope {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) auto;gap:.26rem .35rem}
+  #tactical-studio .studio-scope .studio-field:nth-of-type(2) {min-width:0}
+  #tactical-studio #studio-next-round {align-self:end;min-width:0;padding-inline:.24rem}
+}
+
+#tactical-studio .studio-timeline-group {margin:.45rem 0 .72rem;min-width:0}
+#tactical-studio .studio-timeline-heading {margin:0 0 .24rem;color:#b9c5d8;font-size:.78rem}
+#tactical-studio .studio-timeline-cards {list-style:none;padding:0;margin:0;min-width:0}
+#tactical-studio .studio-timeline-card-head,#tactical-studio .studio-timeline-field {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem .32rem;min-width:0}
+#tactical-studio .studio-timeline-card-head {margin:0 0 .18rem;font-size:.84rem}
+#tactical-studio .studio-timeline-field {margin:.16rem 0;color:#d9dde8;font-size:.77rem}
+#tactical-studio .studio-timeline-label {font-weight:650;color:#aeb6c6}
+#tactical-studio .studio-timeline-pill {display:inline-block;padding:.08rem .30rem;border-radius:1rem;
+  background:#252e3f;color:#dce8ff;font-size:.71rem}
+#tactical-studio [data-studio-annotation-field="exclusions"] .studio-timeline-pill {background:#452c26;color:#ffcebb}
+#tactical-studio .studio-timeline [data-studio-annotation] .studio-controls {margin-top:.26rem}
+#tactical-studio .studio-timeline [data-studio-annotation] .studio-controls button {
+  min-height:1.65rem;padding:.15rem .42rem;font-size:.72rem}
+
+#studio-codebook-status:empty {display:none}
+#tactical-studio :is([data-studio-tag],[data-studio-exclusion])[aria-disabled=true] {opacity:.55;cursor:default}
+#tactical-studio [data-studio-palette=post_plant] {margin:.28rem 0;padding:.32rem;border-radius:.3rem;background:#24283a}
+
+/* Portal anchored to the focused/hovered pill, outside any scrolling inspector. */
+.studio-tag-tooltip {
+  position:fixed;z-index:120;box-sizing:border-box;display:block;width:max-content;
+  padding:.38rem .52rem;border:1px solid #697b98;border-radius:.32rem;background:#161d2a;
+  color:#f2f6ff;font:500 .76rem/1.38 system-ui,sans-serif;
+  box-shadow:0 .3rem .9rem #0007;overflow-wrap:anywhere;pointer-events:auto;
+}
+.studio-tag-tooltip[hidden] {display:none}
+
+#tactical-studio .studio-sprint-nav {display:flex;align-items:center;gap:.30rem;min-width:0;flex:none}
+#tactical-studio #studio-next-unlabeled-pistol {min-height:1.85rem;padding:.13rem .40rem;font-size:.72rem;white-space:nowrap}
+#tactical-studio #studio-pistol-progress {font-size:.67rem;color:#abb6c7;white-space:nowrap}
+#studio-sprint-status:empty {display:none}
+@media (max-width:1080px) {
+  #tactical-studio .studio-sprint-nav {display:grid;gap:.12rem;justify-items:start}
+  #tactical-studio #studio-pistol-progress {font-size:.64rem}
+}
+@media (max-width:760px) {
+  #tactical-studio .studio-scope {flex-wrap:wrap}
+  #tactical-studio .studio-sprint-nav {display:flex;gap:.30rem;width:100%}
+}
+@media (max-width:525px) {
+  #tactical-studio .studio-sprint-nav {grid-column:1 / -1;flex-wrap:wrap;row-gap:.14rem}
+  #tactical-studio #studio-pistol-progress {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+
+/* The dataset modal lives outside the Studio view so it can use the top layer. */
+.studio-import-modal > :is(label,input,select) {display:block; margin:.3rem 0;}
+.studio-import-modal input:not([type=file]), .studio-import-modal select {width:100%;}
+.studio-import-modal > label {margin-top:.65rem;}
+.studio-import-modal .storage-actions {margin-top:.7rem;}
+.studio-import-modal pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-height:1.35;}
+#tactical-studio #studio-import-open {flex:none;white-space:nowrap;}
+
+#tactical-studio .studio-dataset-scope {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.1rem .3rem .45rem;}
+#tactical-studio .studio-dataset-scope .studio-field {display:flex;align-items:center;gap:.4rem;margin:0;}
+#tactical-studio .studio-dataset-scope select {width:auto;max-width:min(30rem,50vw);margin:0;}
+#tactical-studio #studio-dataset-status,#tactical-studio #studio-dataset-round-call {margin:.15rem 0;}
+#tactical-studio #studio-dataset-diff {display:inline-block;margin:.15rem 0 .35rem;color:#f0c46c;}
+
+#tactical-studio[data-studio-dataset-view] .studio-inspector > :not(.studio-round-call),
+#tactical-studio[data-studio-dataset-view] .studio-marker-controls,
+#tactical-studio #studio-refresh-feedback:empty {display:none;}
+
+#tactical-studio .studio-scope .studio-map-filter-field {flex:0 1 8rem;}
+#tactical-studio .studio-selected-match {display:inline-flex;gap:.28rem;align-items:center;min-width:0;font-size:.76rem;color:#d6d6dc;white-space:nowrap;}
+#tactical-studio .studio-selected-match-name {min-width:0;max-width:13rem;overflow:hidden;text-overflow:ellipsis;}
+#tactical-studio .studio-map-badge {flex:none;color:#d5e5ff;background:#1e3048;border:1px solid #4b6484;border-radius:1rem;padding:.13rem .44rem;}
+#tactical-studio #studio-dataset-review-feedback:empty {display:none;}
+#tactical-studio #studio-dataset-review-status {white-space:normal;overflow-wrap:anywhere;color:#f0c46c;}
+@media (max-width:525px) {
+  #tactical-studio .studio-map-filter-field {grid-column:1;}
+  #tactical-studio .studio-selected-match {grid-column:2 / -1;align-self:end;min-height:1.85rem;}
+}

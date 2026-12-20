@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bobby-scout"
+version = "0.1.0"
+description = "Local, deterministic Counter-Strike 2 scouting from reviewed round evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic==2.13.4"]
+
+[project.optional-dependencies]
+dem = ["demoparser2==0.42.2"]
+awpy = ["awpy==3.7.0; python_version >= '3.11'"]
+
+[project.scripts]
+bobby = "bobby.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bobby = [
+    "schema.sql",
+    "rubrics/training_pack_v2_codebook.json",
+    "zones/de_ancient.json", "zones/de_anubis.json", "zones/de_cache.json",
+    "zones/de_dust2.json", "zones/de_mirage.json",
+]

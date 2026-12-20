@@ -1,0 +1,12 @@
+The CS2.AI Windows x64 launcher uses the Go 1.27.5 standard library.
+The Go Authors' license and patent grant are included in GO-LICENSE.txt
+and GO-PATENTS.txt. The Windows target's dependency listing includes
+packages from these Go SDK vendor snapshots:
+
+  golang.org/x/crypto  v0.52.1-0.20260526024921-9beb694f9766
+  golang.org/x/net     v0.55.1-0.20261201025511-4a8894ccf416
+  golang.org/x/sys     v0.45.0
+  golang.org/x/text    v0.37.0
+
+Each snapshot's LICENSE and PATENTS match the included Go SDK files
+byte-for-byte. No third-party Go modules are added by this project.

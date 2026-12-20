@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.bobby-venv/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.bak
+*.dem
+*.dem.zst
+*.dem.gz
+*.exe
+*.dll
+*.syso
+*.zip
+!fixtures/synthetic_cs2df.zip
+/JSON Exports/
+/dataset/
+/CS2.AI-Preview.html

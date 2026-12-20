@@ -1,0 +1,171 @@
+{
+  "demo": {
+    "id": "synthetic-mirage",
+    "map_name": "de_mirage"
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "start_tick": 0,
+      "end_tick": 5999,
+      "tick_clock": "demo",
+      "appearances": [
+        {
+          "player_id": "rook",
+          "side": "T"
+        },
+        {
+          "player_id": "nova",
+          "side": "T"
+        },
+        {
+          "player_id": "fern",
+          "side": "CT"
+        }
+      ],
+      "routes": [
+        {
+          "player_id": "rook",
+          "site": "B",
+          "status": "observed",
+          "start_tick": 1700,
+          "end_tick": 2100
+        },
+        {
+          "player_id": "nova",
+          "site": "B",
+          "status": "observed",
+          "start_tick": 1900,
+          "end_tick": 2400
+        }
+      ],
+      "plant": {
+        "player_id": "nova",
+        "site": "B",
+        "tick": 3200
+      }
+    },
+    {
+      "number": 2,
+      "start_tick": 6000,
+      "end_tick": 11999,
+      "tick_clock": "demo",
+      "appearances": [
+        {
+          "player_id": "rook",
+          "side": "T"
+        },
+        {
+          "player_id": "nova",
+          "side": "T"
+        },
+        {
+          "player_id": "fern",
+          "side": "CT"
+        }
+      ],
+      "routes": [
+        {
+          "player_id": "rook",
+          "site": "B",
+          "status": "observed",
+          "start_tick": 7900,
+          "end_tick": 8300
+        },
+        {
+          "player_id": "nova",
+          "site": "B",
+          "status": "unknown",
+          "start_tick": null,
+          "end_tick": null
+        }
+      ],
+      "plant": null
+    },
+    {
+      "number": 3,
+      "start_tick": 12000,
+      "end_tick": 17999,
+      "tick_clock": "demo",
+      "appearances": [
+        {
+          "player_id": "rook",
+          "side": "T"
+        },
+        {
+          "player_id": "nova",
+          "side": "T"
+        },
+        {
+          "player_id": "fern",
+          "side": "CT"
+        }
+      ],
+      "routes": [
+        {
+          "player_id": "rook",
+          "site": "B",
+          "status": "unknown",
+          "start_tick": null,
+          "end_tick": null
+        },
+        {
+          "player_id": "nova",
+          "site": "B",
+          "status": "not_observed",
+          "start_tick": null,
+          "end_tick": null
+        }
+      ],
+      "plant": null
+    },
+    {
+      "number": 4,
+      "start_tick": 18000,
+      "end_tick": 23999,
+      "tick_clock": "demo",
+      "appearances": [
+        {
+          "player_id": "rook",
+          "side": "T"
+        },
+        {
+          "player_id": "nova",
+          "side": "T"
+        },
+        {
+          "player_id": "fern",
+          "side": "CT"
+        }
+      ],
+      "routes": [
+        {
+          "player_id": "rook",
+          "site": "B",
+          "status": "not_observed",
+          "start_tick": null,
+          "end_tick": null
+        },
+        {
+          "player_id": "nova",
+          "site": "B",
+          "status": "not_observed",
+          "start_tick": null,
+          "end_tick": null
+        },
+        {
+          "player_id": "nova",
+          "site": "A",
+          "status": "observed",
+          "start_tick": 20000,
+          "end_tick": 21200
+        }
+      ],
+      "plant": {
+        "player_id": "rook",
+        "site": "A",
+        "tick": 21700
+      }
+    }
+  ]
+}

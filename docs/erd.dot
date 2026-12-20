@@ -1,0 +1,17 @@
+digraph "CS2.AI" {
+ graph [label="CS2.AI  /  NORMALIZED SCOUTING DATA", labelloc="t", fontsize=22, fontname="Helvetica", rankdir=LR, bgcolor="#f5f7fb", pad=.36, nodesep=.48, ranksep=.70];
+ node [shape=Mrecord, style=filled, color="#557096", fillcolor="#ffffff", fontname="Helvetica", fontsize=12, margin=".16,.11"];
+ edge [color="#557096", fontname="Helvetica", fontsize=10, arrowsize=.65];
+ demo [label="{Demo|PK  id\lmap_name\l}"];
+ player [label="{Player|PK  id\l}"];
+ round [label="{Round|PK, FK  demo_id\lPK  number\lstart_tick, end_tick\ltick_clock\l}"];
+ appearance [label="{Appearance|PK, FK  demo_id, round_number\lPK, FK  player_id\lside\l}"];
+ route [label="{Route observation|PK, FK  demo_id, round_number, player_id\lPK  site\lstatus, start_tick, end_tick\l}"];
+ plant [label="{Plant|PK, FK  demo_id, round_number\lFK  player_id via Appearance\lsite, tick\l}"];
+ demo -> round [label=" 1 : 0..* "];
+ player -> appearance [label=" 1 : 0..* "];
+ round -> appearance [label=" 1 : 0..* "];
+ appearance -> route [label=" 1 : 0..* "];
+ appearance -> plant [label=" 1 : 0..1 "];
+ round -> plant [style=dashed, label=" 1 : 0..1\n via Appearance "];
+}

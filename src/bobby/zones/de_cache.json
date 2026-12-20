@@ -1,0 +1,11 @@
+{
+  "map": "de_cache",
+  "zone_version": "cache-v1",
+  "audit_note": "Starter only: no reviewed callout mappings. Lookups return unknown.",
+  "t_approach": {
+
+  },
+  "ct_settled": {
+
+  }
+}
